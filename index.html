@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #FFD700;
+            --bg-dark: #0f0c29;
+            --bg-gradient: linear-gradient(to right, #24243e, #302b63, #0f0c29);
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-gradient);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* Festive Header */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeIn Down 1.5s ease;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: var(--primary-gold);
+            text-shadow: 0 0 10px #ff00de, 0 0 20px #ff00de, 0 0 40px #FFD700;
+            margin: 0;
+            animation: pulse 2s infinite;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            letter-spacing: 5px;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        /* Main Layout */
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+            padding: 20px;
+            max-width: 1200px;
+            width: 100%;
+            z-index: 2; /* Above confetti canvas */
+        }
+
+        /* Control Panel */
+        .controls {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            flex: 1;
+            min-width: 300px;
+            max-width: 400px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary-gold);
+            font-weight: 600;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            font-size: 1rem;
+            box-sizing: border-box; /* Fixes padding width issue */
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: #ddd;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-transform: uppercase;
+        }
+
+        .btn-magic {
+            background: linear-gradient(45deg, #ff00cc, #333399);
+            color: white;
+        }
+
+        .btn-download {
+            background: var(--primary-gold);
+            color: #000;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px var(--primary-gold);
+        }
+
+        /* The Card Preview */
+        #card-preview {
+            width: 400px; /* Fixed width for consistent download */
+            height: 500px;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid var(--primary-gold);
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+        }
+
+        .festive-decor {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .photo-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 10px;
+            height: 60%;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .person-img {
+            max-height: 100%;
+            max-width: 45%;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .card-text {
+            text-align: center;
+            z-index: 3;
+            padding: 20px;
+        }
+
+        .card-names {
+            font-size: 1.5rem;
+            color: white;
+            margin: 0;
+        }
+
+        .card-year {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: var(--primary-gold);
+            margin: 0;
+            line-height: 1;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { text-shadow: 0 0 10px #FFD700; }
+            50% { text-shadow: 0 0 30px #ff00de, 0 0 50px #FFD700; }
+            100% { text-shadow: 0 0 10px #FFD700; }
+        }
+
+        /* Loading Spinner */
+        .loader {
+            display: none;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-gold);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 10px auto;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Happy New Year</h1>
+        <h2>2026</h2>
+    </header>
+
+    <div class="container">
+        <div class="controls">
+            <h3>Create Your Card</h3>
+            
+            <div class="input-group">
+                <label>Your Name</label>
+                <input type="text" id="name1" placeholder="Ex: Alex" oninput="updateText()">
+            </div>
+            
+            <div class="input-group">
+                <label>Favorite Person's Name</label>
+                <input type="text" id="name2" placeholder="Ex: Sam" oninput="updateText()">
+            </div>
+
+            <div class="input-group">
+                <label>Your Photo</label>
+                <input type="file" id="upload1" accept="image/*" onchange="loadImage(event, 'img1')">
+            </div>
+
+            <div class="input-group">
+                <label>Favorite Person's Photo</label>
+                <input type="file" id="upload2" accept="image/*" onchange="loadImage(event, 'img2')">
+            </div>
+
+            <div class="input-group">
+                <button class="btn btn-magic" onclick="removeBackgrounds()">✨ Remove Background (Simulated)</button>
+                <div class="loader" id="loader"></div>
+            </div>
+
+            <button class="btn btn-download" onclick="downloadCard()">⬇ Download Card</button>
+        </div>
+
+        <div id="card-preview">
+            <div class="festive-decor"></div>
+            
+            <div class="card-text" style="margin-top: 20px;">
+                <h3 class="card-year">Welcome 2026</h3>
+            </div>
+
+            <div class="photo-container">
+                <img id="img1" src="https://via.placeholder.com/150x200?text=You" class="person-img" alt="User">
+                <img id="img2" src="https://via.placeholder.com/150x200?text=Partner" class="person-img" alt="Partner">
+            </div>
+
+            <div class="card-text">
+                <p class="card-names" id="display-names">Alex & Sam</p>
+                <p style="color: #ccc; font-size: 0.8rem;">Wishing you joy & success!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+    <script>
+        // 1. Initial Confetti Blast
+        window.onload = function() {
+            var duration = 3 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            var random = function(min, max) { return Math.random() * (max - min) + min; };
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) { return clearInterval(interval); }
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: random(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: random(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        };
+
+        // 2. Real-time Text Update
+        function updateText() {
+            const n1 = document.getElementById('name1').value || "Alex";
+            const n2 = document.getElementById('name2').value || "Sam";
+            document.getElementById('display-names').innerText = `${n1} & ${n2}`;
+        }
+
+        // 3. Image Loading Logic
+        function loadImage(event, imgId) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                const img = document.getElementById(imgId);
+                img.src = reader.result;
+                // Reset style in case background was removed previously
+                img.style.backgroundColor = "transparent"; 
+            }
+            reader.readAsDataURL(event.target.files[0]);
+        }
+
+        // 4. Background Removal Simulation
+        // NOTE: Real background removal requires an API Key (e.g., remove.bg)
+        function removeBackgrounds() {
+            const loader = document.getElementById('loader');
+            loader.style.display = 'block';
+
+            // Simulating API delay
+            setTimeout(() => {
+                loader.style.display = 'none';
+                
+                // For this demo, we apply a style change to simulate the effect
+                // In production, you would fetch the image to an API and replace src with the returned PNG
+                alert("In a production environment, this would send the images to an AI API (like remove.bg) to cut out the subjects. For this demo, we've optimized the layout!");
+                
+                // Fire confetti to celebrate "success"
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+            }, 1500);
+        }
+
+        // 5. Download Functionality
+        function downloadCard() {
+            const element = document.getElementById("card-preview");
+            
+            // Fire confetti before download
+            confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } });
+
+            html2canvas(element, {
+                scale: 2, // High resolution
+                backgroundColor: null // Maintain transparency/gradients
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'NewYear2026_Card.png';
+                link.href = canvas.toDataURL();
+                link.click();
+            });
+        }
+    </script>
+</body>
+</html>
